@@ -148,14 +148,10 @@ const scenes = {
     if (n % 8 === 4) shake(s, 5)
   },
   roof(s, n) {
+    const right = s.one('.wide.r')
     if (n % 16 === 0) drift(s, 0, -2, 1.08)
-    if (n % 8 === 0) s.fx(() => { S.windRibbon(120, 230, { len: 330, thick: 14, ang: -.06 }); S.later(500, () => S.windRibbon(380, 330, { len: 300, curl: -1 })) })
-    if (n % 8 === 4) s.fx(() => S.sfx('hyun', 110, 120, { size: 170, life: 1.2 }))
-  },
-  leap(s, n) {
-    if (n % 8 === 0) { act(s.cam, [{ transform: 'scale(1)' }, { transform: 'scale(1.16)', offset: .85 }, { transform: 'scale(1)' }], BEAT * 8, 'ease-in'); s.fx(() => { S.dryBrushFangs(110, 520, 260, { len: 210 }); S.dryBrushFangs(400, 560, 260, { dir: -1, len: 210 }) }) }
-    if (n % 4 === 0) { shake(s, 6); s.fx(() => S.focusLines(250, 340, { rx: 170, ry: 230, outer: 560, n: 64, life: .8 })) }
-    if (n % 8 === 4) s.fx(() => { S.sfx('doon', 385, 610, { size: 210, rot: -.16 }); twinkle(286, 252, { n: 4 }) })
+    if (n % 8 === 0) s.fx(() => { S.later(right ? 420 : 0, () => S.windRibbon(right ? 150 : 330, 250, { len: 330, thick: 14, ang: -.06 })); S.later(right ? 800 : 500, () => S.windRibbon(right ? 400 : 120, 360, { len: 300, curl: -1 })) })
+    if (n % 8 === 4) s.fx(() => { if (right) twinkle(158, 202, { n: 5, spread: 34 }); else S.sfx('hyun', 110, 120, { size: 170, life: 1.2 }) })
   },
   cast(s, n, loud) {
     const quad = all(s, '.quad')[n % 4], eyes = s.one('.wide.r') ? [[118, 268], [410, 153]] : [[104, 170], [350, 292]]

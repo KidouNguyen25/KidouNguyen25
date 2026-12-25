@@ -219,11 +219,11 @@ ul,ol{list-style:none}
 .p-way .panel b{font:1.24em/1 var(--head);letter-spacing:.02em}
 .p-way .panel small{font:.95em/1 var(--head);color:var(--red);letter-spacing:.08em}
 .p-way .panel.k{background:var(--ink);color:#fff}
-/* One picture runs over the last two pages. Each page shows its half. */
-.wide{position:absolute;top:0;bottom:0;left:0;width:200%}.wide.r{left:-100%}
+/* One picture runs over two pages. Each page shows its half. */
+.pg:has(>.wide){overflow:clip}.wide{position:absolute;top:0;bottom:0;left:0;width:200%}.wide.r{left:-100%}
 .wide .art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .p-end>.panel{position:absolute;inset:auto 5.5% 3.5%;padding:.7em .9em .8em}
-.p-end{overflow:clip}.p-end p{font-size:1.22em;line-height:1.2;margin-bottom:.5em}
+.p-end p{font-size:1.22em;line-height:1.2;margin-bottom:.5em}
 .p-end .name{position:absolute;right:6%;bottom:4.5%;margin:0}
 .last-word{position:absolute;left:6%;right:6%;top:5%;font:2.95em/1.02 var(--logo);letter-spacing:-.03em;white-space:nowrap;color:#fff;-webkit-text-stroke:.2em var(--ink);paint-order:stroke fill;transform:rotate(-3deg)}
 .last-word em{font-style:normal;color:var(--yellow)}
@@ -385,12 +385,12 @@ ul,ol{list-style:none}
 <b>kidou@uet:~$</b> ./build --survive review,testing,refactoring,real-use
   [ok] systems compiled · growth logged</pre></div></article>
 
-  <article class="pg bleed p-way" data-mv="roof"><div class="cam"><img class="art" src="assets/manga/rooftop.webp" alt="Kidou looks over the city at dawn" decoding="sync" draggable="false" style="--at:46% 50%"></div>
+  <article class="pg bleed p-way" data-mv="roof"><div class="cam wide l"><img class="art" src="assets/manga/city.webp" alt="Kidou looks over the city at dawn" decoding="sync" draggable="false"></div>
     <div class="name"><span class="ch">Chapter 06</span><h2>Trajectory</h2></div>
     <div class="grid"><div class="panel k"><small>SEC</small><b>Applied cybersecurity</b></div><div class="panel"><small>CRYPTO</small><b>Cryptography &amp; CTF</b></div><div class="panel"><small>CV</small><b>Geospatial object detection</b></div>
       <div class="panel k"><small>SE</small><b>AI-assisted engineering</b></div><div class="panel k"><small>LOCAL</small><b>Local models &amp; agents</b></div>
       <div class="panel"><small>GIS</small><b>Automation &amp; spatial accuracy</b></div></div></article>
-  <article class="pg bleed" data-mv="leap"><div class="cam"><img class="art" src="assets/manga/leap.webp" alt="Kidou leaps toward the reader with a laptop under the arm" decoding="sync" draggable="false"></div>
+  <article class="pg bleed" data-mv="roof"><div class="cam wide r"><img class="art" src="assets/manga/city.webp" alt="The sun rises over the city" decoding="sync" draggable="false"></div>
     <p class="last-word">Build systems<br>that <em>survive.</em></p></article>
   <article class="pg bleed p-end" data-mv="cast"><div class="wide l"><div class="quad" style="--band:polygon(0 0,25.5% 0,19.2% 100%,0 100%)"><img class="art" src="assets/manga/finale.webp" alt="Shadow, a ninja, looks to the right" decoding="sync" draggable="false" style="--d:0;transform-origin:9% 25%"></div><div class="quad" style="--band:polygon(25.5% 0,53.4% 0,47.2% 100%,19.2% 100%)"><img class="art" src="assets/manga/finale.webp" alt="Kidou smiles and reaches out" decoding="sync" draggable="false" style="--d:160;transform-origin:32% 40%"></div><div class="quad" style="--band:polygon(53.4% 0,79.4% 0,73.1% 100%,47.2% 100%)"><img class="art" src="assets/manga/finale.webp" alt="" decoding="sync" draggable="false" style="--d:320;transform-origin:63% 38%"></div><div class="quad" style="--band:polygon(79.4% 0,100% 0,100% 100%,73.1% 100%)"><img class="art" src="assets/manga/finale.webp" alt="" decoding="sync" draggable="false" style="--d:480;transform-origin:88% 25%"></div></div>
     <div class="panel"><p>This account is a technical record of growth: coursework, research, prototypes, experiments and production-ready tools. Not a collection of unfinished repositories, but systems that survive review, testing, refactoring and real use.</p>
