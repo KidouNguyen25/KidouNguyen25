@@ -219,8 +219,12 @@ ul,ol{list-style:none}
 .p-way .panel b{font:1.24em/1 var(--head);letter-spacing:.02em}
 .p-way .panel small{font:.95em/1 var(--head);color:var(--red);letter-spacing:.08em}
 .p-way .panel.k{background:var(--ink);color:#fff}
-.p-end{grid-template-rows:minmax(0,1fr) auto auto}
-.p-end p{font-size:1.36em;line-height:1.25}
+/* One picture runs over the last two pages. Each page shows its half. */
+.wide{position:absolute;top:0;bottom:0;left:0;width:200%}.wide.r{left:-100%}
+.wide .art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.p-end>.panel{position:absolute;inset:auto 5.5% 3.5%;padding:.7em .9em .8em}
+.p-end{overflow:clip}.p-end p{font-size:1.22em;line-height:1.2;margin-bottom:.5em}
+.p-end .name{position:absolute;right:6%;bottom:4.5%;margin:0}
 .last-word{position:absolute;left:6%;right:6%;top:5%;font:2.95em/1.02 var(--logo);letter-spacing:-.03em;white-space:nowrap;color:#fff;-webkit-text-stroke:.2em var(--ink);paint-order:stroke fill;transform:rotate(-3deg)}
 .last-word em{font-style:normal;color:var(--yellow)}
 
@@ -388,9 +392,11 @@ ul,ol{list-style:none}
       <div class="panel"><small>GIS</small><b>Automation &amp; spatial accuracy</b></div></div></article>
   <article class="pg bleed" data-mv="leap"><div class="cam"><img class="art" src="assets/manga/leap.webp" alt="Kidou leaps toward the reader with a laptop under the arm" decoding="sync" draggable="false"></div>
     <p class="last-word">Build systems<br>that <em>survive.</em></p></article>
-  <article class="pg p-end"><div class="panel" data-mv="cast" style="background:var(--ink)"><div class="quad" style="--band:polygon(0 0,27% 0,21% 100%,0 100%)"><img class="shot" src="assets/manga/shadow.webp" alt="" decoding="sync" draggable="false" style="left:-66%;top:-3%;width:232%"></div><div class="quad" style="--band:polygon(28.3% 0,53% 0,47% 100%,22.3% 100%)"><img class="shot" src="assets/manga/leap.webp" alt="" decoding="sync" draggable="false" style="left:-18%;top:-44%;width:112%"></div><div class="quad" style="--band:polygon(54.3% 0,78% 0,72% 100%,48.3% 100%)"><img class="shot" src="assets/manga/mira.webp" alt="" decoding="sync" draggable="false" style="left:-84%;top:-14%;width:202%"></div><div class="quad" style="--band:polygon(79.3% 0,100% 0,100% 100%,73.3% 100%)"><img class="shot" src="assets/manga/bolt.webp" alt="" decoding="sync" draggable="false" style="left:20%;top:-4%;width:212%"></div></div>
-    <p>This account is a technical record of growth: coursework, research, prototypes, experiments and production-ready tools. Not a collection of unfinished repositories, but systems that survive review, testing, refactoring and real use.</p>
-    <div class="tags" style="justify-content:space-between;align-items:center"><a class="go" href="https://github.com/KidouNguyen25">▶ github/KidouNguyen25</a><h3 style="font-size:1.85em">To be continued</h3></div></article>
+  <article class="pg bleed p-end" data-mv="cast"><div class="wide l"><div class="quad" style="--band:polygon(0 0,25.5% 0,19.2% 100%,0 100%)"><img class="art" src="assets/manga/finale.webp" alt="Shadow, a ninja, looks to the right" decoding="sync" draggable="false" style="--d:0;transform-origin:9% 25%"></div><div class="quad" style="--band:polygon(25.5% 0,53.4% 0,47.2% 100%,19.2% 100%)"><img class="art" src="assets/manga/finale.webp" alt="Kidou smiles and reaches out" decoding="sync" draggable="false" style="--d:160;transform-origin:32% 40%"></div><div class="quad" style="--band:polygon(53.4% 0,79.4% 0,73.1% 100%,47.2% 100%)"><img class="art" src="assets/manga/finale.webp" alt="" decoding="sync" draggable="false" style="--d:320;transform-origin:63% 38%"></div><div class="quad" style="--band:polygon(79.4% 0,100% 0,100% 100%,73.1% 100%)"><img class="art" src="assets/manga/finale.webp" alt="" decoding="sync" draggable="false" style="--d:480;transform-origin:88% 25%"></div></div>
+    <div class="panel"><p>This account is a technical record of growth: coursework, research, prototypes, experiments and production-ready tools. Not a collection of unfinished repositories, but systems that survive review, testing, refactoring and real use.</p>
+      <a class="go" href="https://github.com/KidouNguyen25">▶ github/KidouNguyen25</a></div></article>
+  <article class="pg bleed p-end" data-mv="cast"><div class="wide r"><div class="quad" style="--band:polygon(0 0,25.5% 0,19.2% 100%,0 100%)"><img class="art" src="assets/manga/finale.webp" alt="" decoding="sync" draggable="false" style="--d:0;transform-origin:9% 25%"></div><div class="quad" style="--band:polygon(25.5% 0,53.4% 0,47.2% 100%,19.2% 100%)"><img class="art" src="assets/manga/finale.webp" alt="" decoding="sync" draggable="false" style="--d:160;transform-origin:32% 40%"></div><div class="quad" style="--band:polygon(53.4% 0,79.4% 0,73.1% 100%,47.2% 100%)"><img class="art" src="assets/manga/finale.webp" alt="Mira looks into the distance" decoding="sync" draggable="false" style="--d:320;transform-origin:63% 38%"></div><div class="quad" style="--band:polygon(79.4% 0,100% 0,100% 100%,73.1% 100%)"><img class="art" src="assets/manga/finale.webp" alt="Bolt the robot points the way" decoding="sync" draggable="false" style="--d:480;transform-origin:88% 25%"></div></div>
+    <div class="name"><h3>To be continued</h3></div></article>
 </template>
 <script src="sakuga.js"></script>
 <script src="mv.js"></script>

@@ -62,11 +62,11 @@ function buildLeaves() {
   const page = i => () => [source[i].cloneNode(true), ...i === 0 ? [sticker(false)] : []]
   const blank = () => [part('blank').cloneNode(true)]
   const inner = []
-  for (let i = 0; i < source.length; i += spread ? 2 : 1) {
+  for (let i = 0; i < source.length - 1; i += spread ? 2 : 1) {
     const reverse = spread ? page(i + 1) : blank
     inner.push({ front: page(i), back: i === 0 ? () => [sticker(true), ...reverse()] : reverse })
   }
-  leaves = [{ front: cover, back: lining, rigid: true, glossy: 'front' }, ...inner, { front: lining, back, rigid: true, glossy: 'back' }]
+  leaves = [{ front: cover, back: lining, rigid: true, glossy: 'front' }, ...inner, { front: page(source.length - 1), back, rigid: true, glossy: 'back' }]
   sides = new Map()
 }
 function board() {

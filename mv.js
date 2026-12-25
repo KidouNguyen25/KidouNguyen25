@@ -157,11 +157,11 @@ const scenes = {
     if (n % 4 === 0) { shake(s, 6); s.fx(() => S.focusLines(250, 340, { rx: 170, ry: 230, outer: 560, n: 64, life: .8 })) }
     if (n % 8 === 4) s.fx(() => { S.sfx('doon', 385, 610, { size: 210, rot: -.16 }); twinkle(286, 252, { n: 4 }) })
   },
-  cast(s, n) {
-    const quad = all(s, '.quad')[n % 4]
-    act(quad.firstElementChild, [{ scale: 1.12 }, { scale: 1 }], 320)
-    if (n % 8 < 4) act(quad, [{ filter: 'invert(1)', easing: 'steps(1)' }, { filter: 'none' }], 80, 'linear')
-    if (n % 8 === 4) s.fx(() => { for (let i = 0; i < 4; i++) S.later(i * 90, () => S.kira(70 + i * 120, s.h * (i % 2 ? .3 : .16), { r: 14, col: '#ffc92e', edge: S.P.ink })) })
+  cast(s, n, loud) {
+    const quad = all(s, '.quad')[n % 4], eyes = s.one('.wide.r') ? [[118, 268], [410, 153]] : [[104, 170], [350, 292]]
+    act(quad.firstElementChild, [{ scale: 1.1 }, { scale: 1 }], 320)
+    if (loud) act(quad, [{ filter: 'invert(1)', easing: 'steps(1)' }, { filter: 'none' }], 80, 'linear')
+    if (n % 8 === 4) s.fx(() => eyes.forEach(([x, y], i) => S.later(i * 180, () => S.kira(x, y, { r: 22, col: '#ffc92e', edge: S.P.ink }))))
   },
   // The title page: four panels take the whole page one after the other, then the title slams back.
   reel(s, n) {
