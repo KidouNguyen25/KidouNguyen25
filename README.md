@@ -1,8 +1,6 @@
 <div align="center">
 
-<a href="https://kidounguyen25.github.io/KidouNguyen25/">
-  <img src="https://kidounguyen25.github.io/KidouNguyen25/assets/manga/readme/hero.webp" width="100%" alt="A manga volume about Kidou Nguyen opens on a desk at night and its panels start to move"/>
-</a>
+<a href="https://kidounguyen25.github.io/KidouNguyen25/"><img src="https://kidounguyen25.github.io/KidouNguyen25/assets/manga/readme/splash.webp" width="100%" alt="Manga splash: Shadow, Kidou, Mira and Bolt under the title Kidou Nguyen, then fast cuts of each of them in action"/></a>
 
 ### [▶ Open the book](https://kidounguyen25.github.io/KidouNguyen25/)
 
@@ -10,9 +8,7 @@
 
 ## Chapter 01 · Identity
 
-<a href="https://kidounguyen25.github.io/KidouNguyen25/#page-2">
-  <img src="https://kidounguyen25.github.io/KidouNguyen25/assets/manga/readme/spread-2.webp" width="100%" alt="Pages 2 and 3: Nguyễn Đức Toàn, IT student at UET"/>
-</a>
+<a href="https://kidounguyen25.github.io/KidouNguyen25/#page-2"><img src="https://kidounguyen25.github.io/KidouNguyen25/assets/manga/readme/identity.webp" width="100%" alt="Manga page: Kidou at a desk with three monitors. Nguyễn Đức Toàn, Information Technology student at UET. Practical systems instead of isolated demos!"/></a>
 
 > **Nguyễn Đức Toàn** — Information Technology student at **UET**, working across software engineering, cybersecurity, GIS, computer vision and AI-assisted development workflows.
 >
@@ -20,12 +16,7 @@
 
 ## Chapter 02 · Vectors
 
-<a href="https://kidounguyen25.github.io/KidouNguyen25/#page-4">
-  <img src="https://kidounguyen25.github.io/KidouNguyen25/assets/manga/readme/spread-4.webp" width="100%" alt="Pages 4 and 5: Software Engineering and Cybersecurity"/>
-</a>
-<a href="https://kidounguyen25.github.io/KidouNguyen25/#page-6">
-  <img src="https://kidounguyen25.github.io/KidouNguyen25/assets/manga/readme/spread-6.webp" width="100%" alt="Pages 6 and 7: GIS and Computer Vision, and AI-Assisted Development"/>
-</a>
+<a href="https://kidounguyen25.github.io/KidouNguyen25/#page-4"><img src="https://kidounguyen25.github.io/KidouNguyen25/assets/manga/readme/vectors.webp" width="100%" alt="Manga page in four panels: Software Engineering, Cybersecurity, GIS and Computer Vision, AI-Assisted Development"/></a>
 
 <details>
 <summary><b>Read the directions as plain text</b></summary>
@@ -39,15 +30,15 @@
 
 ## Chapter 03 · Builds
 
-<a href="https://kidounguyen25.github.io/KidouNguyen25/#page-10">
-  <img src="https://kidounguyen25.github.io/KidouNguyen25/assets/manga/readme/spread-10.webp" width="100%" alt="Pages 10 and 11: CrocCoc and MatchMate"/>
-</a>
-<a href="https://kidounguyen25.github.io/KidouNguyen25/#page-12">
-  <img src="https://kidounguyen25.github.io/KidouNguyen25/assets/manga/readme/spread-12.webp" width="100%" alt="Pages 12 and 13: OTT Arena and the sea farm detectors"/>
-</a>
-<a href="https://kidounguyen25.github.io/KidouNguyen25/#page-14">
-  <img src="https://kidounguyen25.github.io/KidouNguyen25/assets/manga/readme/spread-14.webp" width="100%" alt="Pages 14 and 15: ViToxic-Robust and Capture The Flag"/>
-</a>
+<a href="https://github.com/KidouNguyen25/change-detection-system"><img src="https://kidounguyen25.github.io/KidouNguyen25/assets/manga/readme/change.webp" width="100%" alt="Change Detection System: Mira watches a drone turn an old map into a map of lost and gained forest"/></a>
+<p align="center">
+  <a href="https://github.com/KidouNguyen25/CrocCoc"><img src="https://kidounguyen25.github.io/KidouNguyen25/assets/manga/readme/croccoc.webp" width="49%" alt="CrocCoc: a crocodile courier bursts out of a screen with a folder in its teeth"/></a>
+  <a href="https://matchmate-frontend-v2.vercel.app"><img src="https://kidounguyen25.github.io/KidouNguyen25/assets/manga/readme/matchmate.webp" width="49%" alt="MatchMate: a racket hits a shuttlecock toward the reader"/></a>
+  <a href="https://github.com/KidouNguyen25/how-i-organize-a-contest"><img src="https://kidounguyen25.github.io/KidouNguyen25/assets/manga/readme/arena.webp" width="49%" alt="OTT Arena: a robot with giant scissors meets a robot with a giant hammer"/></a>
+  <a href="https://github.com/KidouNguyen25/fishcage-detection-spot6"><img src="https://kidounguyen25.github.io/KidouNguyen25/assets/manga/readme/sea.webp" width="49%" alt="Sea Farm Detectors: Mira finds fish cages and buoy rows on the sea"/></a>
+  <a href="https://github.com/KidouNguyen25/ViToxic-Robust"><img src="https://kidounguyen25.github.io/KidouNguyen25/assets/manga/readme/vitoxic.webp" width="49%" alt="ViToxic-Robust: Shadow cuts through a swarm of thorny black shouts"/></a>
+  <a href="https://github.com/KidouNguyen25/Capture-The-Flag"><img src="https://kidounguyen25.github.io/KidouNguyen25/assets/manga/readme/ctf.webp" width="49%" alt="Capture The Flag: Shadow breaks a giant padlock"/></a>
+</p>
 
 | Project | What it does | Built with |
 | --- | --- | --- |
@@ -78,15 +69,11 @@
 
 ## Chapters 04 and 05 · Arsenal and Protocol
 
-<a href="https://kidounguyen25.github.io/KidouNguyen25/#page-18">
-  <img src="https://kidounguyen25.github.io/KidouNguyen25/assets/manga/readme/spread-18.webp" width="100%" alt="Languages: Python, Java, C, C++, JavaScript, TypeScript, SQL, Bash, PowerShell. Libraries: React, Vite, Three.js, PyQGIS, OpenCV, YOLO, SDL2, PySide6. GIS: QGIS, GeoTIFF, SHP, GeoPackage. Tools: Git, GitHub Actions, VS Code, IntelliJ IDEA, Docker, Vercel, Ollama, Antigravity. Working style: logically structured, testable, documented, reproducible, long-term, resistant to context loss."/>
-</a>
+<a href="https://kidounguyen25.github.io/KidouNguyen25/#page-18"><img src="https://kidounguyen25.github.io/KidouNguyen25/assets/manga/readme/kit.webp" width="100%" alt="Languages: Python, Java, C, C++, JavaScript, TypeScript, SQL, Bash, PowerShell. Libraries: React, Vite, Three.js, PyQGIS, OpenCV, YOLO, SDL2, PySide6. GIS: QGIS, GeoTIFF, SHP, GeoPackage. Tools: Git, GitHub Actions, VS Code, IntelliJ IDEA, Docker, Vercel, Ollama, Antigravity. Working style: logically structured, testable, documented, reproducible, long-term, resistant to context loss."/></a>
 
 ## Chapter 06 · Trajectory
 
-<a href="https://kidounguyen25.github.io/KidouNguyen25/#page-20">
-  <img src="https://kidounguyen25.github.io/KidouNguyen25/assets/manga/readme/spread-20.webp" width="100%" alt="Pages 20 and 21: directions, and Kidou leaping at the reader under the words Build systems that survive"/>
-</a>
+<a href="https://kidounguyen25.github.io/KidouNguyen25/#page-20"><img src="https://kidounguyen25.github.io/KidouNguyen25/assets/manga/readme/end.webp" width="100%" alt="Manga splash: Kidou looks over the city at dawn. Build systems that survive. Applied cybersecurity, cryptography and CTF, geospatial object detection, AI-assisted engineering, local models and agents, GIS automation."/></a>
 
 > This account is a technical record of growth: coursework, research, prototypes, experiments and production-ready tools.
 > The goal is not to collect unfinished repositories — it is to build systems that **survive review, testing, refactoring and real use.**
