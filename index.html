@@ -110,10 +110,8 @@ ul,ol{list-style:none}
 .obi{position:absolute;left:0;right:0;bottom:0;height:19%;padding:2.4% 6% 0 8%;background:var(--yellow);color:var(--ink);border-top:.2em solid var(--ink);box-shadow:0 -.3em .7em rgb(0 0 0/.35)}
 .obi b{display:block;font:2em/1.05 var(--head);letter-spacing:.02em}
 .obi span{display:block;font-size:1.14em;line-height:1.2;margin-top:.35em}
-.cov.back{background:var(--tone) 0 0/.7em .7em,var(--cover)}
-.cov.back::before{content:"";position:absolute;inset:0;background:linear-gradient(var(--cover) 35%,transparent)}
 .cov.back .quote{position:absolute;left:11%;right:11%;top:9%}
-.cov.back .fig-b{position:absolute;inset:auto auto 5% 8%;width:auto;height:44%;object-fit:contain}
+.cov.back .fig-b{inset:auto 0 0;height:66%;object-position:6% 50%;mix-blend-mode:multiply;-webkit-mask:linear-gradient(transparent,#000 24%);mask:linear-gradient(transparent,#000 24%)}
 .cov.back .code{position:absolute;right:11%;bottom:6%;width:36%;padding:.6em .6em .4em;background:#fff;color:var(--ink);font-size:1em;text-align:center}
 .code i{display:block;height:3.4em;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 3px,var(--ink) 3px 4px,transparent 4px 7px,var(--ink) 7px 10px,transparent 10px 12px)}
 .lining{position:absolute;inset:0;background:var(--tone) 0 0/9px 9px,var(--red);--ink:#a5121b}
@@ -130,7 +128,10 @@ ul,ol{list-style:none}
 .pg.bleed{padding:0;display:block}.pg.bleed>.art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--at,50% 50%)}
 .pg h2{font:2.9em/.95 var(--logo);letter-spacing:-.03em}
 .pg h3{font:2.35em/1 var(--head);letter-spacing:.02em}
-.ch{display:inline-block;padding:.2em .7em .14em;background:var(--ink);color:#fff;font:1.15em/1.1 var(--head);letter-spacing:.06em;transform:skewX(-10deg)}
+.ch{display:inline-block;padding:.2em .7em .14em;background:var(--red);color:#fff;font:1.15em/1.1 var(--head);letter-spacing:.06em;transform:skewX(-10deg)}
+/* The name of a panel is a plate on its lower edge. */
+.name{position:relative;z-index:1;margin-top:-3.55em}
+.name :is(h2,h3){width:max-content;padding:.16em .5em .08em .42em;background:var(--ink);color:#fff;font:2.2em/1 var(--head);letter-spacing:.03em;transform:skewX(-10deg)}
 .list{display:grid;gap:.32em;align-content:start;font-size:1.3em;line-height:1.14}
 .list li{padding-left:1em;position:relative}
 .list li::before{content:"";position:absolute;left:0;top:.36em;width:.5em;height:.5em;background:var(--red);transform:rotate(45deg)}
@@ -141,47 +142,39 @@ ul,ol{list-style:none}
 .bubble{position:absolute;display:block;max-width:62%;padding:1em 1.5em;background:#fff;border:.17em solid var(--ink);border-radius:50%;font-size:1.3em;line-height:1.08;text-align:center}
 .bubble::after{content:"";position:absolute;left:var(--tx,60%);top:calc(100% - .42em);width:.95em;height:1.15em;background:#fff;border:solid var(--ink);border-width:0 .17em .17em 0;transform:skewX(38deg) rotate(8deg);clip-path:polygon(-20% 28%,130% 28%,130% 130%)}
 .sfx{position:absolute;font:var(--s,3em)/.95 var(--logo);color:#fff;-webkit-text-stroke:.17em var(--ink);paint-order:stroke fill;transform:rotate(var(--r,-8deg));pointer-events:none;white-space:nowrap}
-.sfx.v{writing-mode:vertical-rl}.sfx.red{color:var(--red);-webkit-text-stroke-color:#fff}
+.sfx.v{writing-mode:vertical-rl}.sfx.red{color:var(--red);-webkit-text-stroke:.25em #fff}
 .lines{background:repeating-conic-gradient(from 3deg at var(--cx,50%) var(--cy,55%),var(--ink) 0 .7deg,transparent .7deg 3.1deg,var(--ink) 3.1deg 4.5deg,transparent 4.5deg 7.3deg);-webkit-mask:radial-gradient(ellipse at var(--cx,50%) var(--cy,55%),transparent 36%,#000 74%);mask:radial-gradient(ellipse at var(--cx,50%) var(--cy,55%),transparent 36%,#000 74%);position:absolute;inset:0}
-.cast{position:absolute;bottom:-6%;height:104%;filter:grayscale(1) brightness(1.55) contrast(1.15)}
 .cam{position:absolute;inset:0}
 .cam>.art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--at,50% 50%)}
+.shot{position:absolute;height:auto}
+.who{position:absolute;inset:0}
+.who>i{position:absolute;inset:0;overflow:hidden;background:#fff;clip-path:polygon(0 0,calc(36% - .26em) 0,calc(29% - .26em) 100%,0 100%)}
+.who::after{content:"";position:absolute;inset:0;background:var(--ink);clip-path:polygon(calc(36% - .28em) 0,36% 0,29% 100%,calc(29% - .28em) 100%)}
+.who.top>i{clip-path:polygon(calc(79% + .28em) 0,100% 0,100% calc(44% - .22em),calc(75% + .32em) calc(44% - .22em))}
+.who.top::after{clip-path:polygon(79% 0,calc(79% + .3em) 0,calc(75% + .34em) calc(44% - .24em),100% calc(44% - .24em),100% 44%,75% 44%)}
+.view{position:absolute;top:0;bottom:0;left:28%;width:98%}
+.quad{position:absolute;inset:0;overflow:hidden;clip-path:var(--band)}
 .fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
 .map{position:absolute;left:0;top:50%;width:100%;aspect-ratio:1000/640;translate:0 -50%;display:block}
-.after{clip-path:inset(0 44% 0 0);overflow:hidden}.after>.map{top:0;translate:none}
-.scan{position:absolute;top:0;bottom:0;left:56%;width:.5em;margin-left:-.25em;background:var(--red);border:solid var(--ink);border-width:0 .14em}
+.after{overflow:hidden}.after>.map{top:0;translate:none}
+.scan{position:absolute;top:0;bottom:0;left:100%;width:.5em;margin-left:-.25em;background:var(--red);border:solid var(--ink);border-width:0 .14em}
 .mark{position:absolute;padding:.16em .5em .08em;background:var(--yellow);border:.14em solid var(--ink);font:1.5em/1.1 var(--head);letter-spacing:.05em}
 .mark.red{background:var(--red);color:#fff}
 .drone{position:absolute}
-.croc{position:absolute;left:43%;top:50%;height:108%;aspect-ratio:640/508;translate:-50% -50%}
-.croc img{position:absolute;inset:0;width:100%;height:100%}
-.croc .top{clip-path:polygon(0 0,100% 0,100% 62%,80% 62%,80% 46%,60% 48%,50% 48.3%,39% 51%,24% 51%,24% 43%,0 43%);transform-origin:17% 44%}
-.croc .low{clip-path:polygon(0 42.6%,24% 42.6%,28% 72%,36% 78.5%,45% 79%,57% 75%,64% 71%,100% 71%,100% 100%,0 100%)}
-.croc .file{clip-path:polygon(37% 52%,50% 48.6%,61% 53%,62% 71%,57% 74.9%,45% 78.9%,40% 78%)}
 .racket{position:absolute;height:128%;left:54%;top:-6%;rotate:24deg;transform-origin:50% 96%}
-.shuttle{position:absolute;width:25%;left:30%;top:36%;rotate:-118deg}
-.board9{position:absolute;left:-12%;right:-12%;top:38%;bottom:-24%;background:repeating-linear-gradient(90deg,var(--ink) 0 .16em,transparent .16em 11.11%),repeating-linear-gradient(var(--ink) 0 .16em,transparent .16em 11.11%),#fff;border:.2em solid var(--ink);transform:perspective(24em) rotateX(52deg)}
-.duel{position:absolute;height:86%;top:0;filter:grayscale(1) brightness(1.3) contrast(1.15)}.duel.l{left:-5%;transform:scaleX(-1)}.duel.r{right:-5%}
-.tok{position:absolute;width:18%}
+.shuttle{position:absolute;width:23%;left:37%;top:36%;rotate:-118deg}
 .hit{fill:rgb(216 31 42/.16);stroke:var(--red);stroke-width:11;stroke-dasharray:42 16;transform-box:fill-box;transform-origin:50% 50%}
-.toxic{position:absolute;left:36%;right:3%;top:9%;bottom:12%;display:grid;place-items:center;background:var(--ink);clip-path:var(--half)}
-.toxic::before,.toxic::after{content:"";position:absolute;inset:0;background:var(--ink);clip-path:polygon(0 34%,13% 31%,8% 9%,25% 22%,33% 1%,45% 17%,60% 0,65% 18%,86% 6%,83% 27%,100% 30%,90% 47%,100% 66%,83% 67%,86% 93%,66% 79%,54% 100%,45% 80%,26% 96%,25% 75%,5% 84%,14% 62%)}
-.toxic::after{inset:4.5% 3%;background:#fff}
-.toxic{background:none}.toxic b{position:relative;z-index:1;font:3.7em/1 var(--logo);color:var(--red)}
-.toxic.a{--half:polygon(0 0,100% 0,100% 34%,0 70%)}.toxic.b{--half:polygon(0 70%,100% 34%,100% 100%,0 100%)}
-.verdict{left:52%;top:42%;font-size:2.4em;opacity:0;rotate:-6deg}
-.crack{position:absolute;right:5%;bottom:13%;padding:.35em .6em;background:var(--ink);color:var(--yellow);font:1.75em/1 Consolas,'Courier New',monospace}
+.crack{position:absolute;right:4%;bottom:7%;padding:.35em .6em;background:var(--ink);color:var(--yellow);font:1.5em/1 Consolas,'Courier New',monospace}
 .feed{position:absolute;left:4%;top:0;bottom:0;width:66%;display:flex;flex-wrap:wrap;gap:.4em;align-content:center;font:1.15em/1 var(--head);letter-spacing:.04em}
 .feed li{padding:.28em .55em .18em;border:.12em solid var(--ink);background:#fff}.feed li:nth-child(3n+1){background:var(--ink);color:#fff}
 .p-reel{background:var(--ink)}.p-reel>.fx{z-index:4}
 .cut{position:absolute;inset:0;clip-path:var(--band);background:#fff}
-.cut:nth-child(1){--y:-84%;--band:polygon(0 0,100% 0,100% 19%,0 23%)}.cut:nth-child(2){--y:-65%;--band:polygon(0 23.8%,100% 19.8%,100% 40%,0 44%)}
+.cut:nth-child(1){--y:-84%;--band:polygon(0 0,100% 0,100% 19%,0 23%)}.cut:nth-child(2){--y:-59%;--band:polygon(0 23.8%,100% 19.8%,100% 40%,0 44%)}
 .cut:nth-child(3){--y:-25%;--band:polygon(0 60%,100% 56%,100% 77%,0 81%)}.cut:nth-child(4){--y:-3%;--band:polygon(0 81.8%,100% 77.8%,100% 100%,0 100%)}
 .cut .cam{inset:auto;left:50%;top:50%;height:100%;aspect-ratio:16/9;transform:translate(-50%,var(--y)) scale(.44)}
 .cap{position:absolute;left:6%;bottom:9%;font:4.05em/.94 var(--logo);letter-spacing:-.03em;color:#fff;-webkit-text-stroke:.2em var(--ink);paint-order:stroke fill;opacity:0;rotate:-5deg}
 .p-reel .big{position:absolute;left:0;right:0;top:50.4%;translate:0 -50%;rotate:-3.2deg;text-align:center;font:6.7em/1 var(--logo);letter-spacing:-.05em;color:var(--yellow);-webkit-text-stroke:.16em var(--ink);paint-order:stroke fill}
 .p-reel>.ch{position:absolute;left:5%;top:40.5%;background:var(--red);font-size:1.5em}
-.dots{background:var(--tone) 0 0/.62em .62em #fff}
 
 .p-toc{grid-template-rows:auto minmax(0,1fr)}
 .p-toc .toc{display:grid;align-content:space-evenly;padding:0 4% 5.2em 0}
@@ -195,23 +188,24 @@ ul,ol{list-style:none}
 .facts div{border:.2em solid var(--ink);background:#fff;padding:.55em .7em .4em}
 .facts small{font:1em/1 var(--head);color:var(--red);letter-spacing:.08em}
 .facts strong{display:block;font:1.62em/1.05 var(--head);letter-spacing:.02em}
-.p-ch{grid-template-rows:39% auto minmax(0,1fr) auto}
-.p-ch .panel:first-child{clip-path:polygon(0 0,100% 0,100% 90%,0 100%)}
-.p-ch .panel.cut2:first-child{clip-path:polygon(0 0,100% 0,100% 100%,0 90%)}
+.p-ch{grid-template-rows:43% auto minmax(0,1fr) auto}
+.pg>.panel:first-child{--l:100%;--r:90%;clip-path:polygon(0 0,100% 0,100% var(--r),0 var(--l))}
+.pg>.panel.cut2:first-child{--l:90%;--r:100%}
+.pg>.panel:first-child::after{content:"";position:absolute;z-index:3;inset:-.22em;background:var(--ink);clip-path:polygon(0 calc(var(--l) - .23em),100% calc(var(--r) - .23em),100% var(--r),0 var(--l))}
 .p-ch p{font-size:1.3em;line-height:1.14}
 .p-ch .body{display:grid;gap:.7em;align-content:start}
-.p-kit{grid-template-rows:auto repeat(4,minmax(0,1fr))}
-.p-kit .panel{padding:.4em .8em;display:grid;gap:.35em;align-content:center}
-.p-kit .panel:nth-child(odd){background:var(--ink);color:#fff}
-.p-kit .panel:nth-child(odd) .tags span{color:var(--ink)}
-.p-kit h3{font-size:1.5em}.p-kit .tags{gap:.32em}.p-kit .tags span{font-size:.98em;padding:.18em .5em .12em}
-.p-rule{grid-template-rows:auto auto minmax(0,1fr)}
+.p-kit{gap:.55em;grid-template-rows:20% auto repeat(4,minmax(0,1fr))}
+.p-kit .panel:nth-child(n+3){padding:.25em .8em;display:grid;gap:.25em;align-content:center}
+.p-kit .panel:nth-child(2n+3){background:var(--ink);color:#fff}
+.p-kit .panel:nth-child(2n+3) .tags span{color:var(--ink)}
+.p-kit .panel h3{font-size:1.5em}.p-kit .tags{gap:.32em}.p-kit .tags span{font-size:.98em;padding:.18em .5em .12em}
+.p-rule{gap:.55em;grid-template-rows:20% auto auto minmax(0,1fr)}
 .p-rule ol{display:grid;grid-template-columns:1fr 1fr;gap:.5em}
-.p-rule li{border:.2em solid var(--ink);background:#fff;padding:.5em .6em .35em;font:1.42em/1 var(--head);letter-spacing:.02em}
+.p-rule li{border:.2em solid var(--ink);background:#fff;padding:.36em .5em .22em;font:1.14em/1.1 var(--head);letter-spacing:.01em}
 .p-rule li b{color:var(--red);margin-right:.35em}
-.p-rule pre{padding:1em 1.1em;background:var(--ink);color:#fff;font:.96em/1.36 Consolas,'Courier New',monospace;white-space:pre-wrap;height:100%}
+.p-rule pre{padding:.7em 1em;background:var(--ink);color:#fff;font:.9em/1.3 Consolas,'Courier New',monospace;white-space:pre-wrap;height:100%}
 .p-rule pre b{color:var(--yellow);font-weight:400}
-.p-lab{grid-template-rows:auto minmax(0,1fr) auto minmax(0,1fr) auto}.p-lab p{font-size:1.22em;line-height:1.14;margin-top:.2em}
+.p-lab{grid-template-rows:auto minmax(0,1fr) auto minmax(0,1fr) auto}.p-lab .name{margin-top:-2.35em}.p-lab .name h3{font-size:2.05em}.p-lab p{font-size:1.22em;line-height:1.14;margin-top:.2em}
 .p-shelf{grid-template-rows:auto minmax(0,1fr)}
 .p-shelf ul{display:grid;grid-template-rows:repeat(7,minmax(0,1fr));gap:.42em}
 .p-shelf a{height:100%;display:flex;flex-wrap:wrap;align-content:center;align-items:baseline;gap:.1em .6em;padding:.1em .8em;border:.2em solid var(--ink);border-left-width:1.1em;background:#fff;text-decoration:none}
@@ -219,11 +213,11 @@ ul,ol{list-style:none}
 .p-shelf a:hover,.p-shelf a:focus-visible{background:var(--yellow)}
 .p-shelf b{font:1.5em/1.05 var(--head);letter-spacing:.02em}.p-shelf em{padding:.15em .5em .08em;background:var(--red);color:#fff;font:1em/1.1 var(--head)}
 .p-shelf span{flex-basis:100%;font-size:1.12em;line-height:1.08}
-.p-way{grid-template-rows:auto minmax(0,1fr)}
-.p-way .grid{display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(3,minmax(0,1fr));gap:.6em}
-.p-way .panel{grid-column:span 3;padding:.8em;display:grid;align-content:end}
-.p-way .panel b{font:1.5em/1 var(--head);letter-spacing:.02em}
-.p-way .panel small{font:1em/1 var(--head);color:var(--red);letter-spacing:.08em}
+.p-way .name{position:absolute;left:5.5%;bottom:43%;margin:0}
+.p-way .grid{position:absolute;inset:auto 5.5% 3.5%;height:38%;display:grid;grid-template:repeat(3,minmax(0,1fr))/1fr 1fr;gap:.5em}
+.p-way .grid .panel{padding:.3em .8em;display:grid;align-content:center;gap:.1em}
+.p-way .panel b{font:1.24em/1 var(--head);letter-spacing:.02em}
+.p-way .panel small{font:.95em/1 var(--head);color:var(--red);letter-spacing:.08em}
 .p-way .panel.k{background:var(--ink);color:#fff}
 .p-end{grid-template-rows:minmax(0,1fr) auto auto}
 .p-end p{font-size:1.36em;line-height:1.25}
@@ -238,11 +232,11 @@ ul,ol{list-style:none}
 .sticker.b>*{visibility:hidden}
 
 /* ---------- a page draws itself the first time it is opened ---------- */
-.fresh :is(.art,.map,.cast,.duel,.tok,.croc,.racket,.shuttle,.toxic,.drone,.scan,.crack,.lines,.sfx,.bubble,.last-word,.big){opacity:0}
-.play :is(.art,.map,.toxic){animation:ink .55s calc(var(--d,0)*1ms) cubic-bezier(.6,0,.2,1) backwards}
+.fresh :is(.art,.shot,.map,.racket,.shuttle,.drone,.scan,.crack,.lines,.sfx,.bubble,.last-word,.big){opacity:0}
+.play :is(.art,.shot,.map){animation:ink .55s calc(var(--d,0)*1ms) cubic-bezier(.6,0,.2,1) backwards}
 .play .lines{animation:burst .35s .3s backwards}
-.play :is(.cast,.duel,.croc,.racket,.shuttle,.drone){animation:rush .4s .35s cubic-bezier(.2,.9,.3,1) backwards}
-.play :is(.sfx,.last-word,.tok,.crack,.big){animation:stamp .32s .55s cubic-bezier(.2,.9,.3,1) backwards}
+.play :is(.racket,.shuttle,.drone){animation:rush .4s .35s cubic-bezier(.2,.9,.3,1) backwards}
+.play :is(.sfx,.last-word,.crack,.big){animation:stamp .32s .55s cubic-bezier(.2,.9,.3,1) backwards}
 .play .bubble{animation:pop .34s .8s cubic-bezier(.3,1.7,.5,1) backwards}
 @keyframes ink{from{clip-path:polygon(0 0,0 0,-30% 100%,-30% 100%);filter:contrast(3)}to{clip-path:polygon(0 0,130% 0,100% 100%,0 100%);filter:none}}
 @keyframes burst{from{opacity:0;transform:scale(1.7)}}
@@ -291,7 +285,7 @@ ul,ol{list-style:none}
   <div class="obi"><b>Build systems that survive.</b><span>Nguyễn Đức Toàn · IT student at UET<br>Software · Security · GIS · Vision · AI agents</span></div></div></template>
 <template id="back"><div class="cov back"><div class="hinge"></div>
   <p class="quote" style="font:2.7em/1.05 var(--logo);letter-spacing:-.02em">Correctness before polish.</p>
-  <img class="fig-b" src="assets/manga/fig-bolt.webp" alt="" decoding="sync" draggable="false">
+  <img class="fig-b" src="assets/manga/bolt.webp" alt="" decoding="sync" draggable="false">
   <div class="code"><i></i>KidouNguyen25</div></div></template>
 <template id="lining"><div class="lining"></div></template>
 <template id="blank"><div class="pg"></div></template>
@@ -311,67 +305,69 @@ ul,ol{list-style:none}
     <div class="panel say"><p>Information Technology student at UET, working across software engineering, cybersecurity, GIS, computer vision and AI-assisted development workflows.</p><p>I build tools that can be tested, improved, documented and reused.</p></div>
     <div class="facts"><div><small>BASE</small><strong>UET · IT</strong></div><div><small>MODE</small><strong>Systems over demos</strong></div><div><small>FOCUS</small><strong>Security · GIS · AI</strong></div><div><small>HANDLE</small><strong>KidouNguyen25</strong></div></div></article>
 
-  <article class="pg p-ch"><div class="panel" data-mv="code"><div class="cam"><img class="art" src="assets/manga/code.webp" alt="Kidou strikes a keyboard and the keys fly" decoding="sync" draggable="false"></div><b class="sfx" aria-hidden="true" style="left:4%;top:6%;--s:3.4em">ダダダ</b></div>
-    <div><span class="ch">Chapter 02 · Vector 1 · Build</span><h3>Software Engineering</h3></div>
+  <article class="pg p-ch"><div class="panel" data-mv="code"><div class="cam"><img class="art" src="assets/manga/code.webp" alt="Kidou strikes a keyboard and the keys fly" decoding="sync" draggable="false"></div><b class="sfx" aria-hidden="true" style="left:3%;top:5%;--s:2.7em">ダダダ</b></div>
+    <div class="name"><span class="ch">Chapter 02 · Vector 1 · Build</span><h3>Software Engineering</h3></div>
     <ul class="list"><li>Web applications with live deployments on Vercel</li><li>Automation with Git, GitHub Actions and CI gates</li><li>Clean repositories, ADRs, documentation and reproducible setup</li><li>JavaScript, TypeScript, Python, PowerShell, Java and C/C++</li></ul>
     <div class="tags"><span>JavaScript</span><span>Python</span><span>PowerShell</span><span>TypeScript</span></div></article>
   <article class="pg p-ch"><div class="panel cut2" data-mv="shadow"><div class="cam"><img class="art" src="assets/manga/shadow.webp" alt="A ninja cuts through a giant padlock" decoding="sync" draggable="false"></div><b class="sfx red" aria-hidden="true" style="right:5%;top:8%;--s:3.8em;--r:7deg">ズバッ</b></div>
-    <div><span class="ch">Vector 2 · Defend</span><h3>Cybersecurity</h3></div>
+    <div class="name"><span class="ch">Vector 2 · Defend</span><h3>Cybersecurity</h3></div>
     <ul class="list"><li>CTF writeups across cryptography, forensics and web</li><li>Vulnerability evidence from CISA KEV, NVD, OSV and ATT&amp;CK</li><li>Cryptography analysis, especially RSA-based challenges</li><li>Long-term: applied cybersecurity and security engineering</li></ul>
     <div class="tags"><span>CTF</span><span>Crypto</span><span>CVE</span><span>ATT&amp;CK</span></div></article>
-  <article class="pg p-ch"><div class="panel" data-mv="mira"><div class="cam"><img class="art" src="assets/manga/mira.webp" alt="An explorer with a map tube looks into the distance" decoding="sync" draggable="false"></div><img class="drone" src="assets/manga/drone.webp" alt="" decoding="sync" draggable="false" style="left:12%;top:16%;width:27%"><b class="sfx" aria-hidden="true" style="left:7%;bottom:9%;--s:2.7em;--r:-6deg">ブゥン</b></div>
-    <div><span class="ch">Vector 3 · See</span><h3>GIS &amp; Computer Vision</h3></div>
+  <article class="pg p-ch"><div class="panel" data-mv="mira"><div class="cam"><img class="art" src="assets/manga/mira.webp" alt="An explorer with a map tube looks into the distance" decoding="sync" draggable="false"></div><img class="drone" src="assets/manga/drone.webp" alt="" decoding="sync" draggable="false" style="left:12%;top:16%;width:27%"><b class="sfx" aria-hidden="true" style="left:9%;top:47%;--s:2.7em;--r:-6deg">ブゥン</b></div>
+    <div class="name"><span class="ch">Vector 3 · See</span><h3>GIS &amp; Computer Vision</h3></div>
     <ul class="list"><li>Land-change detection from UAV, flycam and Sentinel-2 imagery</li><li>VN-2000 → WGS84 coordinate transforms</li><li>QGIS / PyQGIS automation and GeoTIFF workflows</li><li>Object detection from UAV or satellite imagery (YOLO-style)</li></ul>
     <div class="tags"><span>Web GIS</span><span>QGIS</span><span>WGS84</span><span>YOLO</span></div></article>
   <article class="pg p-ch"><div class="panel cut2" data-mv="bolt"><div class="cam"><img class="art" src="assets/manga/bolt.webp" alt="A robot captain directs a row of small robots" decoding="sync" draggable="false"></div><b class="sfx" aria-hidden="true" style="right:5%;top:7%;--s:3.2em;--r:6deg">ザッザッ</b></div>
-    <div><span class="ch">Vector 4 · Augment</span><h3>AI-Assisted Development</h3></div>
+    <div class="name"><span class="ch">Vector 4 · Augment</span><h3>AI-Assisted Development</h3></div>
     <ul class="list"><li>Windows-native multi-agent orchestration</li><li>Chief / worker agents with cost-aware reasoning</li><li>Repository as persistent memory, ADR-driven decisions</li><li>Local models with Ollama where practical</li></ul>
     <div class="tags"><span>Multi-agent</span><span>Ollama</span><span>Subagents</span></div></article>
 
-  <article class="pg bleed p-reel" data-mv="reel"><div class="cut" style="--i:0;--focus:0.7"><div class="cam"><img class="art" src="assets/manga/mira.webp" alt="" decoding="sync" draggable="false"></div><b class="cap" aria-hidden="true">Change<br>Detection</b></div><div class="cut" style="--i:1;--focus:0.5"><div class="cam"><img class="art" src="assets/manga/code.webp" alt="" decoding="sync" draggable="false"></div><b class="cap" aria-hidden="true">CrocCoc</b></div><div class="cut" style="--i:2;--focus:0.36"><div class="cam"><img class="art" src="assets/manga/shadow.webp" alt="" decoding="sync" draggable="false"></div><b class="cap" aria-hidden="true">ViToxic<br>Robust</b></div><div class="cut" style="--i:3;--focus:0.32"><div class="cam"><img class="art" src="assets/manga/bolt.webp" alt="" decoding="sync" draggable="false"></div><b class="cap" aria-hidden="true">OTT<br>Arena</b></div>
+  <article class="pg bleed p-reel" data-mv="reel"><div class="cut" style="--i:0;--focus:0.7"><div class="cam"><img class="art" src="assets/manga/mira.webp" alt="" decoding="sync" draggable="false"></div><b class="cap" aria-hidden="true">Change<br>Detection</b></div><div class="cut" style="--i:1;--focus:0.68"><div class="cam"><img class="art" src="assets/manga/croc.webp" alt="" decoding="sync" draggable="false"></div><b class="cap" aria-hidden="true">CrocCoc</b></div><div class="cut" style="--i:2;--focus:0.58"><div class="cam"><img class="art" src="assets/manga/slice.webp" alt="" decoding="sync" draggable="false"></div><b class="cap" aria-hidden="true">ViToxic<br>Robust</b></div><div class="cut" style="--i:3;--focus:0.67"><div class="cam"><img class="art" src="assets/manga/arena.webp" alt="" decoding="sync" draggable="false"></div><b class="cap" aria-hidden="true">OTT<br>Arena</b></div>
     <h2 class="big">Builds</h2><span class="ch">Chapter 03</span></article>
-  <article class="pg p-ch"><div class="panel cut2" data-mv="canopy"><div class="cam"><img class="map" src="assets/manga/canopy-before.webp" alt="" decoding="sync" draggable="false"><div class="map after"><img class="map" src="assets/manga/canopy-after.webp" alt="" decoding="sync" draggable="false"><b class="mark red" style="left:17%;top:18%">Lost</b><b class="mark" style="left:57%;top:79%">Gained</b></div><i class="scan"></i></div><img class="drone" src="assets/manga/drone.webp" alt="" decoding="sync" draggable="false" style="left:41%;top:4%;width:22%"></div>
-    <div><span class="ch">Earth observation</span><h3>Change Detection System</h3></div>
+  <article class="pg p-ch"><div class="panel cut2" data-mv="canopy"><div class="cam"><div class="view"><img class="map" src="assets/manga/canopy-before.webp" alt="" decoding="sync" draggable="false"><div class="map after"><img class="map" src="assets/manga/canopy-after.webp" alt="" decoding="sync" draggable="false"><b class="mark red" style="left:17%;top:18%">Lost</b><b class="mark" style="left:45%;top:74%">Gained</b></div><i class="scan"></i></div></div><img class="drone" src="assets/manga/drone.webp" alt="" decoding="sync" draggable="false" style="left:58%;top:5%;width:22%"><div class="who"><i><img class="shot" src="assets/manga/mira.webp" alt="Mira watches the map from a hill" decoding="sync" draggable="false" style="left:-70%;top:-3%;width:116%"></i></div></div>
+    <div class="name"><span class="ch">Earth observation</span><h3>Change Detection System</h3></div>
     <div class="body"><p>Compares two dates and maps what changed on the ground, down to mangrove cover.</p><ul class="list"><li>UAV GeoTIFF pairs in four change classes</li><li>Flycam photos without coordinates</li><li>Sentinel-2 through Google Earth Engine, with cloud and tide filters</li><li>GeoPackage, Shapefile, GeoTIFF, PDF out</li></ul></div>
     <div class="tags"><a class="go" href="https://github.com/KidouNguyen25/change-detection-system" target="_blank" rel="noopener">▶ Repo</a><span>Python</span><span>FastAPI</span><span>Docker</span></div></article>
-  <article class="pg p-ch"><div class="panel" data-mv="croc"><div class="lines" style="--cx:50%;--cy:52%"></div><div class="cam"><div class="croc"><img class="low" src="assets/manga/croccoc.webp" alt="" decoding="sync" draggable="false"><img class="file" src="assets/manga/croccoc.webp" alt="" decoding="sync" draggable="false"><img class="top" src="assets/manga/croccoc.webp" alt="" decoding="sync" draggable="false"></div></div><b class="sfx" aria-hidden="true" style="right:4%;bottom:9%;--s:3.1em;--r:-7deg">パクッ</b></div>
-    <div><span class="ch">Desktop app</span><h3>CrocCoc</h3></div>
+  <article class="pg p-ch"><div class="panel" data-mv="croc"><div class="cam"><img class="art" src="assets/manga/croc.webp" alt="A crocodile courier bursts out of a screen with a folder in its teeth" decoding="sync" draggable="false"></div><b class="sfx red" aria-hidden="true" style="left:3%;top:6%;--s:2.7em">ドゴォン</b></div>
+    <div class="name"><span class="ch">Desktop app</span><h3>CrocCoc</h3></div>
     <div class="body"><p>Sends files between computers with a short code. No terminal needed.</p><ul class="list"><li>End-to-end encrypted, built on open-source croc</li><li>You check the files before you accept</li><li>Explorer menu, QR codes, two languages</li><li>Windows installer and portable build</li></ul></div>
     <div class="tags"><a class="go" href="https://github.com/KidouNguyen25/CrocCoc/releases/latest" target="_blank" rel="noopener">▶ Download</a><a class="go" href="https://github.com/KidouNguyen25/CrocCoc" target="_blank" rel="noopener">▶ Repo</a><span>Go</span><span>Wails</span></div></article>
-  <article class="pg p-ch"><div class="panel cut2" data-mv="smash"><div class="lines" style="--cx:66%;--cy:42%"></div><div class="cam"><img class="racket" src="assets/manga/racket.webp" alt="" decoding="sync" draggable="false"><img class="shuttle" src="assets/manga/shuttle.webp" alt="" decoding="sync" draggable="false"></div><b class="sfx red" aria-hidden="true" style="left:4%;top:8%;--s:3.2em">スパーン</b></div>
-    <div><span class="ch">Team project · Live</span><h3>MatchMate</h3></div>
+  <article class="pg p-ch"><div class="panel cut2" data-mv="smash"><div class="lines" style="--cx:68%;--cy:42%"></div><div class="cam"><img class="racket" src="assets/manga/racket.webp" alt="" decoding="sync" draggable="false"><img class="shuttle" src="assets/manga/shuttle.webp" alt="" decoding="sync" draggable="false"></div><div class="who"><i><img class="shot" src="assets/manga/code.webp" alt="Kidou grins before the smash" decoding="sync" draggable="false" style="left:-58%;top:-7%;width:158%"></i></div><b class="sfx red" aria-hidden="true" style="left:37%;top:6%;--s:2.7em">スパーン</b></div>
+    <div class="name"><span class="ch">Team project · Live</span><h3>MatchMate</h3></div>
     <div class="body"><p>Finds a badminton court, a free hour and enough players of the right level.</p><ul class="list"><li>React and Leaflet front end, FastAPI back end</li><li>No overfull session and no player booked twice, even under load</li><li>50 writers at once: 69.6 requests per second, 0 errors</li></ul></div>
     <div class="tags"><a class="go" href="https://matchmate-frontend-v2.vercel.app" target="_blank" rel="noopener">▶ Live site</a><a class="go" href="https://github.com/KidouNguyen25/matchmate-frontend-v2" target="_blank" rel="noopener">▶ Web</a><a class="go" href="https://github.com/KidouNguyen25/matchmate-backend-v2" target="_blank" rel="noopener">▶ API</a></div></article>
-  <article class="pg p-ch"><div class="panel dots" data-mv="arena"><div class="cam"><i class="board9"></i><img class="duel l" src="assets/manga/fig-bolt.webp" alt="" decoding="sync" draggable="false"><img class="duel r" src="assets/manga/fig-bolt.webp" alt="" decoding="sync" draggable="false"><img class="tok" src="assets/manga/token-scissors.webp" alt="" decoding="sync" draggable="false" style="left:23%;top:43%"><img class="tok" src="assets/manga/token-paper.webp" alt="" decoding="sync" draggable="false" style="left:59%;top:43%"><img class="tok" src="assets/manga/token-hammer.webp" alt="" decoding="sync" draggable="false" style="left:32%;top:66%"><img class="tok" src="assets/manga/token-king.webp" alt="" decoding="sync" draggable="false" style="left:50%;top:66%"></div><b class="sfx red" aria-hidden="true" style="left:41%;top:5%;--s:4.4em;--r:-6deg">VS</b></div>
-    <div><span class="ch">Bot tournament</span><h3>OTT Arena</h3></div>
+  <article class="pg p-ch"><div class="panel" data-mv="arena"><div class="cam"><img class="art" src="assets/manga/arena.webp" alt="A robot with giant scissors meets a robot with a giant hammer in an arena" decoding="sync" draggable="false"></div><b class="sfx red" aria-hidden="true" style="right:4%;bottom:16%;--s:2.9em;--r:-6deg">ガキィン</b></div>
+    <div class="name"><span class="ch">Bot tournament</span><h3>OTT Arena</h3></div>
     <div class="body"><p>Bots, not people, play a 9×9 game of scissors, hammer, paper and king.</p><ul class="list"><li>Bots in C++17, C17, Rust or Go, written in the browser</li><li>Ten compile runs, one final submission</li><li>Double round robin, live boards over server-sent events</li></ul></div>
     <div class="tags"><a class="go" href="https://github.com/KidouNguyen25/how-i-organize-a-contest" target="_blank" rel="noopener">▶ Repo</a><span>Python</span><span>SQLite</span><span>Docker</span></div></article>
-  <article class="pg p-ch"><div class="panel cut2" data-mv="cages"><div class="cam"><img class="map" src="assets/manga/sea-cages.webp" alt="" decoding="sync" draggable="false"><svg class="map" viewBox="0 0 1000 640" aria-hidden="true"><g transform="translate(90 130) rotate(-12)"><rect class="hit" x="-14" y="-14" width="276" height="152"/></g><g transform="translate(560 70) rotate(9)"><rect class="hit" x="-14" y="-14" width="202" height="202"/></g><g transform="translate(250 400) rotate(16)"><rect class="hit" x="-14" y="-14" width="208" height="148"/></g><g transform="translate(556 384) rotate(-10)"><rect class="hit" x="-14" y="-14" width="430" height="192"/></g></svg></div></div>
-    <div><span class="ch">QGIS plugins</span><h3>Sea Farm Detectors</h3></div>
+  <article class="pg p-ch"><div class="panel cut2" data-mv="cages"><div class="cam"><img class="map" src="assets/manga/sea-cages.webp" alt="" decoding="sync" draggable="false"><svg class="map" viewBox="0 0 1000 640" aria-hidden="true"><g transform="translate(90 130) rotate(-12)"><rect class="hit" x="-14" y="-14" width="276" height="152"/></g><g transform="translate(560 70) rotate(9)"><rect class="hit" x="-14" y="-14" width="202" height="202"/></g><g transform="translate(250 400) rotate(16)"><rect class="hit" x="-14" y="-14" width="208" height="148"/></g><g transform="translate(556 384) rotate(-10)"><rect class="hit" x="-14" y="-14" width="430" height="192"/></g></svg></div><div class="who top"><i><img class="shot" src="assets/manga/mira.webp" alt="Mira looks at the sea" decoding="sync" draggable="false" style="left:-6%;top:-21%;width:130%"></i></div></div>
+    <div class="name"><span class="ch">QGIS plugins</span><h3>Sea Farm Detectors</h3></div>
     <div class="body"><p>Two QGIS Processing tools that find aquaculture at sea from above.</p><ul class="list"><li>SPOT6 Cage Detection: YOLO oriented boxes, or K-means without a model</li><li>BuoyLine Detection: buoys and buoy rows, on the CPU</li><li>Windows installers; results are not validated yet</li></ul></div>
     <div class="tags"><a class="go" href="https://github.com/KidouNguyen25/fishcage-detection-spot6" target="_blank" rel="noopener">▶ SPOT6 cages</a><a class="go" href="https://github.com/KidouNguyen25/buoyline-detection" target="_blank" rel="noopener">▶ BuoyLine</a><span>PyQGIS</span><span>OpenCV</span></div></article>
-  <article class="pg p-ch"><div class="panel" data-mv="slice"><div class="lines" style="--cx:52%;--cy:50%"></div><div class="cam"><div class="toxic a"><b>@#$%!</b></div><div class="toxic b"><b>@#$%!</b></div><b class="mark red verdict">Attack</b><img class="cast" src="assets/manga/fig-shadow.webp" alt="" decoding="sync" draggable="false" style="left:2%"></div></div>
-    <div><span class="ch">Language research</span><h3>ViToxic-Robust</h3></div>
+  <article class="pg p-ch"><div class="panel" data-mv="slice"><div class="cam"><img class="art" src="assets/manga/slice.webp" alt="A ninja cuts through a swarm of thorny black shouts" decoding="sync" draggable="false"></div><b class="sfx red" aria-hidden="true" style="left:4%;top:7%;--s:3.4em">スパッ</b></div>
+    <div class="name"><span class="ch">Language research</span><h3>ViToxic-Robust</h3></div>
     <div class="body"><p>Finds toxic speech in Vietnamese comments: what it does, whom it targets and which words carry it.</p><ul class="list"><li>Own DualSense models, from scratch or on ViSoBERT</li><li>Separate scores for benchmark, altered and newer text</li><li>Extracto, a team project: event extraction with OneIE on WikiEvents</li></ul></div>
     <div class="tags"><a class="go" href="https://github.com/KidouNguyen25/ViToxic-Robust" target="_blank" rel="noopener">▶ ViToxic</a><a class="go" href="https://github.com/KidouNguyen25/Extracto" target="_blank" rel="noopener">▶ Extracto</a><span>PyTorch</span><span>NLP</span></div></article>
-  <article class="pg p-ch"><div class="panel cut2" data-mv="flag"><div class="lines" style="--cx:36%"></div><div class="cam"><img class="cast" src="assets/manga/fig-kidou.webp" alt="" decoding="sync" draggable="false" style="left:3%"></div><b class="crack">picoCTF{solved}</b><b class="sfx red" aria-hidden="true" style="right:6%;top:9%;--s:3.8em;--r:8deg">ビシッ</b></div>
-    <div><span class="ch">Writeups</span><h3>Capture The Flag</h3></div>
+  <article class="pg p-ch"><div class="panel cut2" data-mv="flag"><div class="cam"><img class="shot" src="assets/manga/shadow.webp" alt="A ninja breaks a giant padlock" decoding="sync" draggable="false" style="left:-28%;top:-16%;width:133%"></div><b class="crack">picoCTF{solved}</b></div>
+    <div class="name"><span class="ch">Writeups</span><h3>Capture The Flag</h3></div>
     <div class="body"><p>Solutions from picoCTF 2022 and 2024, picoGym and Advent of OSINT 2024.</p><ul class="list"><li>Cryptography · Forensics · OSINT · System security · Web</li><li>README and SOLUTION for the picoCTF 2024 challenges</li><li>Reproducible data-fetch scripts</li></ul></div>
     <div class="tags"><a class="go" href="https://github.com/KidouNguyen25/Capture-The-Flag" target="_blank" rel="noopener">▶ Repo</a><span>picoCTF</span><span>Crypto</span><span>OSINT</span></div></article>
   <article class="pg p-lab"><div><span class="ch">In the lab</span></div>
-    <div class="panel" data-mv="evidence"><div class="lines" style="--cx:74%"></div><ul class="feed" aria-hidden="true"><li>CISA KEV</li><li>NVD</li><li>OSV</li><li>GHSA</li><li>MITRE CWE</li><li>CAPEC</li><li>ATT&amp;CK</li></ul><div class="cam"><img class="cast" src="assets/manga/fig-shadow.webp" alt="" decoding="sync" draggable="false" style="right:8%"></div></div>
-    <div><h3>Cyber Evidence Observatory</h3><p>Hourly, repeatable ingestion of vulnerability data. Provenance is kept and fetched content is checked before use.</p></div>
-    <div class="panel dots" data-mv="chief"><div class="cam"><img class="cast" src="assets/manga/fig-bolt.webp" alt="" decoding="sync" draggable="false" style="left:8%"></div><span class="bubble" style="right:5%;top:12%;--tx:18%;max-width:50%">Chief plans, workers execute!</span></div>
-    <div><h3>AI Company</h3><p>Windows-native orchestration of many agents. Every milestone passes a gate with local CI evidence, and decisions are kept as ADRs.</p></div></article>
+    <div class="panel" data-mv="evidence"><div class="cam"><img class="shot" src="assets/manga/slice.webp" alt="" decoding="sync" draggable="false" style="left:-9%;top:-26%;width:150%"></div><ul class="feed" aria-hidden="true"><li>CISA KEV</li><li>NVD</li><li>OSV</li><li>GHSA</li><li>MITRE CWE</li><li>CAPEC</li><li>ATT&amp;CK</li></ul></div>
+    <div class="name"><h3>Cyber Evidence Observatory</h3><p>Hourly, repeatable ingestion of vulnerability data. Provenance is kept and fetched content is checked before use.</p></div>
+    <div class="panel" data-mv="chief"><div class="cam"><img class="shot" src="assets/manga/bolt.webp" alt="" decoding="sync" draggable="false" style="left:-22%;top:-12%;width:130%"></div><span class="bubble" style="right:5%;top:12%;--tx:18%;max-width:57%">Chief plans, workers execute!</span></div>
+    <div class="name"><h3>AI Company</h3><p>Windows-native orchestration of many agents. Every milestone passes a gate with local CI evidence, and decisions are kept as ADRs.</p></div></article>
   <article class="pg p-shelf"><div><span class="ch">More volumes</span><h2>On the shelf</h2></div>
     <ul><li><a href="https://github.com/KidouNguyen25/VNU-dangkyhocphan-premium" target="_blank" rel="noopener"><b>VNU Course Registration</b><span>Keeps class sizes right under load. Java, Spring Boot.</span></a></li><li><a href="https://kidounguyen25.github.io/khoa-hoc-du-lieu/" target="_blank" rel="noopener"><b>KHDL Mindmap</b><em>Live</em><span>A data science course on one map. React, KaTeX.</span></a></li><li><a href="https://kidounguyen25.github.io/api-guidelines-vn/" target="_blank" rel="noopener"><b>REST API Guidelines VN</b><em>Live</em><span>The Microsoft guidelines in Vietnamese.</span></a></li><li><a href="https://kidounguyen25.github.io/Where-do-I-start-with-git/" target="_blank" rel="noopener"><b>Start with Git</b><em>Live</em><span>Git, VS Code and GitHub from zero, in Vietnamese.</span></a></li><li><a href="https://github.com/KidouNguyen25/AIT2004_MazeLab3D" target="_blank" rel="noopener"><b>MazeLab 3D</b><span>Build and solve mazes with BFS and A*. PySide6.</span></a></li><li><a href="https://github.com/KidouNguyen25/Learn-NLP-from-scratch" target="_blank" rel="noopener"><b>Learn NLP from scratch</b><span>Notes and assignments from the NLP course at UET.</span></a></li><li><a href="https://github.com/KidouNguyen25/Pusub-demo" target="_blank" rel="noopener"><b>Pub/sub demo</b><span>One message, three readers. RabbitMQ, Node.js.</span></a></li></ul></article>
 
-  <article class="pg p-kit"><div><span class="ch">Chapter 04</span><h2>Arsenal</h2></div>
+  <article class="pg p-kit"><div class="panel" data-mv="keys"><div class="cam"><img class="shot" src="assets/manga/code.webp" alt="Hands strike a keyboard" decoding="sync" draggable="false" style="left:-6%;top:-132%;width:128%"></div></div>
+    <div class="name"><span class="ch">Chapter 04</span><h2>Arsenal</h2></div>
     <div class="panel"><h3>Languages</h3><div class="tags"><span>Python</span><span>Java</span><span>C</span><span>C++</span><span>JavaScript</span><span>TypeScript</span><span>SQL</span><span>Bash</span><span>PowerShell</span></div></div>
     <div class="panel"><h3>Libraries</h3><div class="tags"><span>React</span><span>Vite</span><span>Three.js</span><span>PyQGIS</span><span>OpenCV</span><span>YOLO</span><span>SDL2</span><span>PySide6</span></div></div>
     <div class="panel"><h3>GIS</h3><div class="tags"><span>QGIS</span><span>GeoTIFF</span><span>SHP</span><span>GeoPackage</span><span>Raster</span><span>Vector layers</span><span>Georeferencing</span></div></div>
     <div class="panel"><h3>Tools</h3><div class="tags"><span>Git</span><span>GitHub Actions</span><span>VS Code</span><span>IntelliJ IDEA</span><span>Docker</span><span>Vercel</span><span>Ollama</span><span>Antigravity</span></div></div></article>
-  <article class="pg p-rule"><div><span class="ch">Chapter 05</span><h2>Protocol</h2></div>
+  <article class="pg p-rule"><div class="panel cut2" data-mv="order"><div class="cam"><img class="shot" src="assets/manga/bolt.webp" alt="The robot captain gives the order" decoding="sync" draggable="false" style="left:-4%;top:-14%;width:130%"></div></div>
+    <div class="name"><span class="ch">Chapter 05</span><h2>Protocol</h2></div>
     <ol><li><b>1</b>Logically structured</li><li><b>2</b>Testable</li><li><b>3</b>Documented</li><li><b>4</b>Reproducible</li><li><b>5</b>Long-term</li><li><b>6</b>Loss-resistant</li></ol>
     <div class="panel"><pre><b>kidou@uet:~$</b> cat working_style.conf
   structure = "logical"
@@ -385,15 +381,16 @@ ul,ol{list-style:none}
 <b>kidou@uet:~$</b> ./build --survive review,testing,refactoring,real-use
   [ok] systems compiled · growth logged</pre></div></article>
 
-  <article class="pg p-way"><div><span class="ch">Chapter 06</span><h2>Trajectory</h2></div>
+  <article class="pg bleed p-way" data-mv="roof"><div class="cam"><img class="art" src="assets/manga/rooftop.webp" alt="Kidou looks over the city at dawn" decoding="sync" draggable="false" style="--at:46% 50%"></div>
+    <div class="name"><span class="ch">Chapter 06</span><h2>Trajectory</h2></div>
     <div class="grid"><div class="panel k"><small>SEC</small><b>Applied cybersecurity</b></div><div class="panel"><small>CRYPTO</small><b>Cryptography &amp; CTF</b></div><div class="panel"><small>CV</small><b>Geospatial object detection</b></div>
       <div class="panel k"><small>SE</small><b>AI-assisted engineering</b></div><div class="panel k"><small>LOCAL</small><b>Local models &amp; agents</b></div>
       <div class="panel"><small>GIS</small><b>Automation &amp; spatial accuracy</b></div></div></article>
   <article class="pg bleed" data-mv="leap"><div class="cam"><img class="art" src="assets/manga/leap.webp" alt="Kidou leaps toward the reader with a laptop under the arm" decoding="sync" draggable="false"></div>
     <p class="last-word">Build systems<br>that <em>survive.</em></p></article>
-  <article class="pg p-end"><div class="panel dots" data-mv="cast"><img class="cast" src="assets/manga/fig-mira.webp" alt="" decoding="sync" draggable="false" style="right:8%"><img class="cast" src="assets/manga/fig-kidou.webp" alt="" decoding="sync" draggable="false" style="left:4%"></div>
+  <article class="pg p-end"><div class="panel" data-mv="cast" style="background:var(--ink)"><div class="quad" style="--band:polygon(0 0,27% 0,21% 100%,0 100%)"><img class="shot" src="assets/manga/shadow.webp" alt="" decoding="sync" draggable="false" style="left:-66%;top:-3%;width:232%"></div><div class="quad" style="--band:polygon(28.3% 0,53% 0,47% 100%,22.3% 100%)"><img class="shot" src="assets/manga/leap.webp" alt="" decoding="sync" draggable="false" style="left:-18%;top:-44%;width:112%"></div><div class="quad" style="--band:polygon(54.3% 0,78% 0,72% 100%,48.3% 100%)"><img class="shot" src="assets/manga/mira.webp" alt="" decoding="sync" draggable="false" style="left:-84%;top:-14%;width:202%"></div><div class="quad" style="--band:polygon(79.3% 0,100% 0,100% 100%,73.3% 100%)"><img class="shot" src="assets/manga/bolt.webp" alt="" decoding="sync" draggable="false" style="left:20%;top:-4%;width:212%"></div></div>
     <p>This account is a technical record of growth: coursework, research, prototypes, experiments and production-ready tools. Not a collection of unfinished repositories, but systems that survive review, testing, refactoring and real use.</p>
-    <div class="tags" style="justify-content:space-between;align-items:center"><a class="go" href="https://github.com/KidouNguyen25">▶ github/KidouNguyen25</a><h3>To be continued</h3></div></article>
+    <div class="tags" style="justify-content:space-between;align-items:center"><a class="go" href="https://github.com/KidouNguyen25">▶ github/KidouNguyen25</a><h3 style="font-size:1.85em">To be continued</h3></div></article>
 </template>
 <script src="sakuga.js"></script>
 <script src="mv.js"></script>

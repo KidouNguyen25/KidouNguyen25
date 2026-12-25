@@ -64,24 +64,19 @@ const scenes = {
       const time = BEAT * 6.4, ease = 'cubic-bezier(.45,.05,.55,.95)', away = 'inset(0 100% 0 0)'
       act(s.one('.after'), [{ clipPath: away }, { clipPath: 'inset(0 0 0 0)', offset: .86 }, { clipPath: 'inset(0 0 0 0)' }], time * 1.16, ease)
       act(s.one('.scan'), [{ left: '0%' }, { left: '100%', offset: .86 }, { left: '100%' }], time * 1.16, ease)
-      act(s.one('.drone'), [{ transform: 'translateX(-190%) rotate(8deg)' }, { transform: 'translateX(265%) rotate(8deg)', offset: .86 }, { transform: 'translateX(330%)' }], time * 1.16, ease)
+      act(s.one('.drone'), [{ transform: 'translateX(-190%) rotate(8deg)' }, { transform: 'translateX(150%) rotate(8deg)', offset: .86 }, { transform: 'translateX(220%)' }], time * 1.16, ease)
     }
-    if (step === 3) { punch(s, 1.05); s.fx(() => { S.ring(130, s.h * .2, { rx: 105, ry: 62, col: S.P.accent, w: 9 }); S.shards(130, s.h * .22, { n: 9, size: 8 }); S.sfx('bashi', 235, s.h * .3, { size: 110 }) }) }
-    if (step === 5) { punch(s, 1.05); s.fx(() => { S.ring(320, s.h * .82, { rx: 100, ry: 44, col: '#ffc92e', w: 9 }); S.puff(320, s.h * .85, { n: 6, size: 16 }); S.sfx('pon', 410, s.h * .62, { size: 110, rot: .1 }) }) }
+    if (step === 3) { punch(s, 1.05); s.fx(() => { S.ring(266, s.h * .21, { rx: 102, ry: 60, col: S.P.accent, w: 9 }); S.shards(266, s.h * .22, { n: 9, size: 8 }); S.sfx('bashi', 380, s.h * .4, { size: 110 }) }) }
+    if (step === 5) { punch(s, 1.05); s.fx(() => { S.ring(400, s.h * .82, { rx: 90, ry: 42, col: '#ffc92e', w: 9 }); S.puff(400, s.h * .84, { n: 6, size: 16 }); S.sfx('pon', 300, s.h * .62, { size: 110, rot: .1 }) }) }
   },
-  croc(s, n, loud) {
-    const top = s.one('.top'), file = s.one('.file'), word = s.one('.sfx'), step = n % 4
-    if (step === 0) {
-      act(top, [{ rotate: '0deg' }, { rotate: '-13deg' }], BEAT * 1.6, 'ease-out', { fill: 'forwards' })
-      act(file, [{ transform: 'translate(-95%,-46%) rotate(-150deg)' }, { transform: 'none' }], BEAT * 1.7, 'cubic-bezier(.3,.2,.6,1)')
-      s.fx(() => S.windRibbon(90, s.h * .3, { len: 210, ang: .5 }))
+  croc(s, n) {
+    if (n % 16 === 0) drift(s, -2, -1, 1.08)
+    if (n % 8 === 0) {
+      flash(s); punch(s, 1.16); shake(s, 10); stamp(s.one('.sfx'))
+      s.fx(() => { S.focusLines(275, s.h * .42, { rx: 185, ry: 115, outer: 420, n: 46, life: .5 }); S.groundSlamSmoke(230, s.h * .98, { halfW: 120, height: 55 }) })
     }
-    if (step === 2) {
-      act(top, [{ rotate: '-13deg' }, { rotate: '17deg', offset: .35 }, { rotate: '12deg', offset: .6 }, { rotate: '0deg' }], BEAT * 1.6, FALL, { fill: 'forwards' })
-      act(file, [{ scale: 1 }, { scale: .1, offset: .3 }, { scale: .1, offset: .8 }, { scale: 1 }], BEAT * 1.9, 'linear')
-      stamp(word); punch(s); if (loud) shake(s)
-      s.fx(() => S.later(150, () => { S.burst(262, s.h * .62, { r: 74, spikes: 15 }); S.ticks(390, s.h * .5, { r: 34, len: 40, n: 5, dir: 0 }) }))
-    }
+    if (n % 8 === 4) { shake(s, 6); s.fx(() => { S.shards(60, s.h * .42, { n: 11, speed: 340, size: 9 }); S.puff(110, s.h * .84, { n: 6, size: 16, vx: -50 }) }) }
+    if (n % 8 === 6) { punch(s, 1.05); s.fx(() => S.windRibbon(150, s.h * .2, { len: 230, ang: -.1 })) }
   },
   smash(s, n, loud) {
     const racket = s.one('.racket'), shuttle = s.one('.shuttle'), step = n % 4
@@ -98,19 +93,13 @@ const scenes = {
     }
     if (step === 3) act(shuttle, [{ transform: 'translate(-190%,-210%) rotate(150deg)' }, { transform: 'none' }], BEAT, 'ease-out', { fill: 'forwards' })
   },
-  arena(s, n, loud) {
-    const [scissors, paper, hammer] = all(s, '.tok'), step = n % 8
-    const hit = (from, to, dx, dy, word) => {
-      act(from, [{ transform: 'none' }, { transform: 'translateY(-60%) scale(1.15)', offset: .35 }, { transform: `translate(${dx}%,${dy}%)`, offset: .6 }, { transform: 'none' }], BEAT * 1.7, 'ease-in-out')
-      act(to, [{ transform: 'none' }, { transform: 'none', offset: .52 }, { transform: `translate(${Math.sign(dx) * 130}%,-190%) rotate(${Math.sign(dx) * 300}deg)`, offset: .82 }, { transform: 'translateY(-300%)', offset: .83 }, { transform: 'none' }], BEAT * 1.9, 'linear')
-      const [x, y] = spot(s, to)
-      s.fx(() => S.later(BEAT * .95, () => { S.starNova(x, y, { r: 74 }); S.shards(x, y, { n: 10, size: 9 }); S.sfx(word, x, y - 60, { size: 130 }); shake(s, loud ? 9 : 5) }))
+  arena(s, n) {
+    if (n % 16 === 0) drift(s, 0, -2, 1.08)
+    if (n % 8 === 0) {
+      flash(s); punch(s, 1.16); shake(s, 11); stamp(s.one('.sfx'))
+      s.fx(() => { S.starNova(270, s.h * .32, { r: 84 }); S.shards(270, s.h * .32, { n: 14, speed: 400, size: 10, arc: 6.28 }) })
     }
-    if (step === 0) { hit(scissors, paper, 190, 0, 'supa'); stamp(s.one('.sfx')) }
-    if (step === 2) hit(paper, hammer, -140, 90, 'basa')
-    if (step === 4) hit(hammer, scissors, -50, -95, 'dogon')
-    if (step === 6) { act(all(s, '.tok')[3], [{ transform: 'none' }, { transform: 'translateY(-26%)' }, { transform: 'none' }], BEAT, BACK); const [x, y] = spot(s, all(s, '.tok')[3]); s.fx(() => twinkle(x, y - 30, { n: 5 })) }
-    if (n % 2 === 0) all(s, '.duel').forEach(robot => act(robot, [{ translate: '0 0' }, { translate: '0 -5%' }, { translate: '0 0' }], BEAT, 'ease-out'))
+    if (n % 8 === 4) { shake(s, 6); s.fx(() => { S.impactRays(270, s.h * .32, { innerR: 56, outerR: 220 }); S.puff(45, s.h * .82, { n: 5, size: 15, vx: -40 }); S.puff(460, s.h * .8, { n: 5, size: 15, vx: 40 }) }) }
   },
   cages(s, n) {
     const hits = all(s, '.hit'), step = n % 8
@@ -122,16 +111,12 @@ const scenes = {
     if (step === 6) s.fx(() => S.sfx('shakin', 250, s.h * .5, { size: 200 }))
   },
   slice(s, n) {
-    const [top, low] = all(s, '.toxic'), ninja = s.one('.cast'), verdict = s.one('.verdict'), step = n % 8
-    if (step < 4) for (const half of [top, low]) act(half, [0, 1, 2, 3, 4].map(i => ({ translate: i === 4 ? '0 0' : `${i % 2 ? -3 : 3}px ${i % 3 - 1}px` })), 260, 'steps(1)')
-    if (step === 3) act(ninja, [{ transform: 'none' }, { transform: 'translateX(-22%) scaleX(.9)' }], BEAT, 'ease-out', { fill: 'forwards' })
-    if (step === 4) {
-      act(ninja, [{ transform: 'translateX(-22%)' }, { transform: 'translateX(330%) skewX(-16deg)', offset: .24 }, { transform: 'translateX(330%)', offset: .82 }, { transform: 'none' }], BEAT * 3.6, 'linear', { fill: 'forwards' })
-      act(top, [{ transform: 'none' }, { transform: 'none', offset: .12 }, { transform: 'translate(-9%,-20%) rotate(-9deg)', offset: .3 }, { transform: 'translate(-10%,-22%) rotate(-10deg)', offset: .86 }, { transform: 'none' }], BEAT * 3.6)
-      act(low, [{ transform: 'none' }, { transform: 'none', offset: .12 }, { transform: 'translate(8%,22%) rotate(7deg)', offset: .3 }, { transform: 'translate(9%,24%) rotate(8deg)', offset: .86 }, { transform: 'none' }], BEAT * 3.6)
-      act(verdict, [{ opacity: 0, scale: 2.4 }, { opacity: 0, scale: 2.4, offset: .24 }, { opacity: 1, scale: 1, offset: .34 }, { opacity: 1, scale: 1, offset: .86 }, { opacity: 0, scale: 1 }], BEAT * 3.6, 'linear')
-      s.fx(() => S.later(130, () => { flash(s); shake(s, 9); S.zSlash(325, s.h * .48, 330, 120); S.slash(325, s.h * .5, { len: 380, thick: 24, ang: -.3 }); S.sfx('zubaan', 130, s.h * .26, { size: 210 }) }))
+    if (n % 16 === 0) drift(s, -2, 1, 1.09)
+    if (n % 8 === 0) {
+      flash(s); punch(s, 1.16); shake(s, 9); stamp(s.one('.sfx'))
+      s.fx(() => { S.slash(265, s.h * .56, { len: 420, thick: 28, ang: -.36, col: S.P.accent }); S.shards(355, s.h * .45, { n: 14, speed: 340, size: 10, arc: 6.28 }) })
     }
+    if (n % 8 === 4) { shake(s, 6); s.fx(() => { S.zSlash(250, s.h * .5, 380, 130); S.inkBurst(445, s.h * .42, { r: 62, spikes: 14 }) }) }
   },
   flag(s, n) {
     const text = s.one('.crack'), step = n % 8, whole = 'picoCTF{solved}'
@@ -140,18 +125,32 @@ const scenes = {
       const known = step + (i === 3), glyphs = 'abcdef0123456789_$#@'
       text.textContent = step === 3 && i === 3 ? whole : `picoCTF{${[...'solved'].map((c, k) => k < known ? c : pick([...glyphs])).join('')}}`
     }, i * BEAT / 4)
-    if (step === 4) { text.textContent = whole; stamp(text); stamp(s.one('.sfx')); punch(s, 1.12); shake(s); s.fx(() => { const [x, y] = spot(s, text); S.impactRays(x, y, { innerR: 80, outerR: 230 }); S.shards(x, y, { n: 12, size: 9, arc: 6.28 }); twinkle(x + 60, y - 30, { n: 5 }) }) }
-    if (n % 2 === 0) act(s.one('.cast'), [{ transform: 'none' }, { transform: 'translateY(-4%) rotate(-2deg)' }, { transform: 'none' }], BEAT, 'ease-out')
+    if (step === 0) s.fx(() => S.slash(340, s.h * .56, { len: 340, thick: 24, ang: -.35 }))
+    if (step === 4) { text.textContent = whole; stamp(text); flash(s); punch(s, 1.12); shake(s); s.fx(() => { S.impactRays(375, s.h * .4, { innerR: 70, outerR: 230 }); S.shards(375, s.h * .4, { n: 13, size: 10, arc: 6.28 }); twinkle(...spot(s, text, .8, .1), { n: 5 }) }) }
   },
   evidence(s, n, loud) {
     const items = all(s, '.feed li'), item = items[n % items.length]
     act(item, [{ transform: 'translateX(-14px) scale(1.18)', background: '#ffc92e', color: '#15110f' }, { transform: 'none' }], BEAT * 1.4)
     if (n % 2 === 0 && loud) s.fx(() => S.lines(20, s.h * .5, { dir: 0, n: 7, len: 130, spread: 60 }))
-    if (n % 8 === 4) { punch(s); s.fx(() => { const [x, y] = spot(s, s.one('.cast'), .45, .35); S.ticks(x, y, { r: 60, len: 32, n: 5 }); twinkle(x, y, { n: 3 }) }) }
+    if (n % 8 === 4) { punch(s); s.fx(() => { S.ticks(400, s.h * .45, { r: 60, len: 32, n: 5 }); twinkle(400, s.h * .45, { n: 3 }) }) }
   },
   chief(s, n) {
-    if (n % 2 === 0) act(s.one('.cast'), [{ transform: 'none' }, { transform: 'translateY(-5%) rotate(3deg)' }, { transform: 'none' }], BEAT, 'ease-out')
-    if (n % 8 === 0) { act(s.one('.bubble'), [{ scale: .7 }, { scale: 1 }], 340, BACK); s.fx(() => { S.ticks(190, s.h * .3, { r: 30, len: 30, n: 5, dir: -.5 }); S.puff(110, s.h * .95, { n: 6, size: 16 }) }) }
+    if (n % 16 === 0) drift(s, 2, 0, 1.06)
+    if (n % 8 === 0) { punch(s, 1.07); act(s.one('.bubble'), [{ scale: .7 }, { scale: 1 }], 340, BACK); s.fx(() => S.ticks(172, s.h * .62, { r: 14, len: 26, n: 4, dir: -.3 })) }
+  },
+  keys(s, n, loud) {
+    if (n % 2 === 0 || loud) s.fx(() => S.yutaponCubes(n % 2 ? 400 : 170, s.h * .6, { n: loud ? 7 : 4, size: 13, speed: 280, grav: 520, arc: 1.2, dir: n % 2 ? -1.05 : -2.1 }))
+    if (n % 4 === 0) { punch(s); shake(s, 5); s.fx(() => S.burst(n % 8 ? 400 : 170, s.h * .55, { r: 40 })) }
+  },
+  order(s, n) {
+    if (n % 16 === 0) drift(s, 2, 1, 1.07)
+    if (n % 8 === 0) { punch(s, 1.1); s.fx(() => { S.ticks(300, s.h * .55, { r: 14, len: 30, n: 5, dir: -.3 }); S.sfx('pon', 390, s.h * .4, { size: 120, rot: .1 }) }) }
+    if (n % 8 === 4) shake(s, 5)
+  },
+  roof(s, n) {
+    if (n % 16 === 0) drift(s, 0, -2, 1.08)
+    if (n % 8 === 0) s.fx(() => { S.windRibbon(120, 230, { len: 330, thick: 14, ang: -.06 }); S.later(500, () => S.windRibbon(380, 330, { len: 300, curl: -1 })) })
+    if (n % 8 === 4) s.fx(() => S.sfx('hyun', 110, 120, { size: 170, life: 1.2 }))
   },
   leap(s, n) {
     if (n % 8 === 0) { act(s.cam, [{ transform: 'scale(1)' }, { transform: 'scale(1.16)', offset: .85 }, { transform: 'scale(1)' }], BEAT * 8, 'ease-in'); s.fx(() => { S.dryBrushFangs(110, 520, 260, { len: 210 }); S.dryBrushFangs(400, 560, 260, { dir: -1, len: 210 }) }) }
@@ -159,9 +158,10 @@ const scenes = {
     if (n % 8 === 4) s.fx(() => { S.sfx('doon', 385, 610, { size: 210, rot: -.16 }); twinkle(286, 252, { n: 4 }) })
   },
   cast(s, n) {
-    const [one, two] = all(s, '.cast')
-    act(n % 2 ? one : two, [{ transform: 'none' }, { transform: 'translateY(-7%) rotate(-3deg)' }, { transform: 'none' }], BEAT, 'ease-out')
-    if (n % 4 === 0) s.fx(() => { S.puff(n % 8 ? 380 : 120, s.h * .96, { n: 6, size: 15 }); S.ticks(250, s.h * .3, { r: 20, len: 30, n: 5, dir: -1.57 }) })
+    const quad = all(s, '.quad')[n % 4]
+    act(quad.firstElementChild, [{ scale: 1.12 }, { scale: 1 }], 320)
+    if (n % 8 < 4) act(quad, [{ filter: 'invert(1)', easing: 'steps(1)' }, { filter: 'none' }], 80, 'linear')
+    if (n % 8 === 4) s.fx(() => { for (let i = 0; i < 4; i++) S.later(i * 90, () => S.kira(70 + i * 120, s.h * (i % 2 ? .3 : .16), { r: 14, col: '#ffc92e', edge: S.P.ink })) })
   },
   // The title page: four panels take the whole page one after the other, then the title slams back.
   reel(s, n) {
